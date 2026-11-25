@@ -1,10 +1,13 @@
 package ma.ofppt.ista.alamal
 
 import android.os.Bundle
+import android.view.View
+import android.widget.AdapterView
+import android.widget.ArrayAdapter
+import android.widget.Button
+import android.widget.Spinner
 import android.widget.TextView
-import android.widget.ToggleButton
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.materialswitch.MaterialSwitch
 
 // MODE COURS (Playground) : écran VIDE pour tester en direct les exemples montrés en cours.
 // Écrivez le layout dans res/layout/activity_playground.xml et le code Kotlin ci-dessous, dans onCreate.
@@ -47,27 +50,71 @@ class PlaygroundActivity : AppCompatActivity() {
 //                R.id.rad120 -> txtForfait.text = "Forfait 2 heures : 18 DH"
 //            }
 //        }
-        val materialSwitch = findViewById<MaterialSwitch>(R.id.swSilence)
-        val toggleSwitch = findViewById<ToggleButton>(R.id.tglClim)
-        val txtEtat = findViewById<TextView>(R.id.txtEtat)
+//        etape 3 toggle
+//        val materialSwitch = findViewById<MaterialSwitch>(R.id.swSilence)
+//        val toggleSwitch = findViewById<ToggleButton>(R.id.tglClim)
+//        val txtEtat = findViewById<TextView>(R.id.txtEtat)
+//
+//        materialSwitch.setOnCheckedChangeListener { _, isChecked ->
+//            if (isChecked) {
+//                txtEtat.text = "mode silence on"
+//            } else {
+//                txtEtat.text = "mode silence off"
+//            }
+//        }
+//        toggleSwitch.setOnCheckedChangeListener { _, isChecked ->
+//            if (isChecked) {
+//                txtEtat.text = "climatisation on"
+//            } else {
+//                txtEtat.text = "climatisation off"
+//            }
+//        }
 
-        materialSwitch.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                txtEtat.text = "mode silence on"
-            } else {
-                txtEtat.text = "mode silence off"
+        val sp01 = findViewById<Spinner>(R.id.spPoste)
+        val txtPos = findViewById<TextView>(R.id.txtPose)
+
+        sp01.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(
+                parent: AdapterView<*>?, view: View?, position: Int, id: Long
+            ) {
+                val tmpText = parent?.getItemAtPosition(position).toString()
+                txtPos.text = "vous avez choisi : $tmpText"
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                TODO("Not yet implemented")
             }
         }
-        toggleSwitch.setOnCheckedChangeListener { _, isChecked ->
-            if (isChecked) {
-                txtEtat.text = "climatisation on"
-            } else {
-                txtEtat.text = "climatisation off"
+        //00 acceder au elements par id
+        val sp02 = findViewById<Spinner>(R.id.spPosteCode)
+        val txtPos2 = findViewById<TextView>(R.id.txtPoseCode)
+        //01 liste des choix
+        var postes = arrayListOf<String>("post1", "post2", "post3")
+        val listepostesFromRessources = resources.getStringArray(R.array.s02_postes).toList()
+        //02 delarer un adaptateur et et adapter la list
+        val adapter01 =
+            ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, postes)
+        val adapter02 = ArrayAdapter<String>(
+            this, android.R.layout.simple_spinner_dropdown_item, listepostesFromRessources
+        )
+        //utiliser ladapteur dans le spinner
+        sp02.adapter = adapter01
+        //04
+        sp02.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(
+                parent: AdapterView<*>?, view: View?, position: Int, id: Long
+            ) {
+                txtPos2.text = parent?.getItemAtPosition(position).toString()
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                txtPos2.text = "aucun poste choisi"
             }
         }
-
+        val btnvider = findViewById<Button>(R.id.btnVider)
+        btnvider.setOnClickListener {
+            adapter01.clear()
+        }
 
     }
-
-
 }
