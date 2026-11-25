@@ -1,11 +1,8 @@
 package ma.ofppt.ista.alamal
 
 import android.os.Bundle
-import android.view.View
-import android.widget.AdapterView
-import android.widget.ArrayAdapter
-import android.widget.Button
-import android.widget.Spinner
+import android.view.Menu
+import android.view.MenuItem
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
 
@@ -15,6 +12,7 @@ class PlaygroundActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_playground)
+
 //  etape 1 checkbox
 //        val imp = findViewById<CheckBox>(R.id.chkImpression)
 //        val cas = findViewById<CheckBox>(R.id.chkCasque)
@@ -69,52 +67,68 @@ class PlaygroundActivity : AppCompatActivity() {
 //                txtEtat.text = "climatisation off"
 //            }
 //        }
-
-        val sp01 = findViewById<Spinner>(R.id.spPoste)
-        val txtPos = findViewById<TextView>(R.id.txtPose)
-
-        sp01.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>?, view: View?, position: Int, id: Long
-            ) {
-                val tmpText = parent?.getItemAtPosition(position).toString()
-                txtPos.text = "vous avez choisi : $tmpText"
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>?) {
-                TODO("Not yet implemented")
-            }
-        }
-        //00 acceder au elements par id
-        val sp02 = findViewById<Spinner>(R.id.spPosteCode)
-        val txtPos2 = findViewById<TextView>(R.id.txtPoseCode)
-        //01 liste des choix
-        var postes = arrayListOf<String>("post1", "post2", "post3")
-        val listepostesFromRessources = resources.getStringArray(R.array.s02_postes).toList()
-        //02 delarer un adaptateur et et adapter la list
-        val adapter01 =
-            ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, postes)
-        val adapter02 = ArrayAdapter<String>(
-            this, android.R.layout.simple_spinner_dropdown_item, listepostesFromRessources
-        )
-        //utiliser ladapteur dans le spinner
-        sp02.adapter = adapter01
-        //04
-        sp02.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-            override fun onItemSelected(
-                parent: AdapterView<*>?, view: View?, position: Int, id: Long
-            ) {
-                txtPos2.text = parent?.getItemAtPosition(position).toString()
-            }
-
-            override fun onNothingSelected(parent: AdapterView<*>?) {
-                txtPos2.text = "aucun poste choisi"
-            }
-        }
-        val btnvider = findViewById<Button>(R.id.btnVider)
-        btnvider.setOnClickListener {
-            adapter01.clear()
-        }
+//spinner
+//        val sp01 = findViewById<Spinner>(R.id.spPoste)
+//        val txtPos = findViewById<TextView>(R.id.txtPose)
+//
+//        sp01.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+//            override fun onItemSelected(
+//                parent: AdapterView<*>?, view: View?, position: Int, id: Long
+//            ) {
+//                val tmpText = parent?.getItemAtPosition(position).toString()
+//                txtPos.text = "vous avez choisi : $tmpText"
+//            }
+//
+//            override fun onNothingSelected(parent: AdapterView<*>?) {
+//                TODO("Not yet implemented")
+//            }
+//        }
+//        //00 acceder au elements par id
+//        val sp02 = findViewById<Spinner>(R.id.spPosteCode)
+//        val txtPos2 = findViewById<TextView>(R.id.txtPoseCode)
+//        //01 liste des choix
+//        var postes = arrayListOf<String>("post1", "post2", "post3")
+//        val listepostesFromRessources = resources.getStringArray(R.array.s02_postes).toList()
+//        //02 delarer un adaptateur et et adapter la list
+//        val adapter01 =
+//            ArrayAdapter<String>(this, android.R.layout.simple_spinner_dropdown_item, postes)
+//        val adapter02 = ArrayAdapter<String>(
+//            this, android.R.layout.simple_spinner_dropdown_item, listepostesFromRessources
+//        )
+//        //utiliser ladapteur dans le spinner
+//        sp02.adapter = adapter01
+//        //04
+//        sp02.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+//            override fun onItemSelected(
+//                parent: AdapterView<*>?, view: View?, position: Int, id: Long
+//            ) {
+//                txtPos2.text = parent?.getItemAtPosition(position).toString()
+//            }
+//
+//            override fun onNothingSelected(parent: AdapterView<*>?) {
+//                txtPos2.text = "aucun poste choisi"
+//            }
+//        }
+//        val btnvider = findViewById<Button>(R.id.btnVider)
+//        btnvider.setOnClickListener {
+//            adapter01.clear()
+//        }
 
     }
+
+    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+        menuInflater.inflate(R.menu.s02_menu_principal, menu)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        val t = findViewById<TextView>(R.id.txtMenu)
+        when (item.itemId) {
+            R.id.menu_trifs -> t.text = "Voila les trifs"
+            R.id.menu_aide -> t.text = "Appeler 070809019"
+            R.id.menu_apropos -> t.text = "Nous sommes CyberCafe"
+        }
+        return true
+    }
+
 }
