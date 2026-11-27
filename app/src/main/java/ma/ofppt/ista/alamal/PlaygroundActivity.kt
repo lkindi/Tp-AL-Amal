@@ -1,11 +1,10 @@
 package ma.ofppt.ista.alamal
 
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
+import android.widget.ImageButton
+import android.widget.PopupMenu
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.appcompat.view.ActionMode
 
 // MODE COURS (Playground) : écran VIDE pour tester en direct les exemples montrés en cours.
 // Écrivez le layout dans res/layout/activity_playground.xml et le code Kotlin ci-dessous, dans onCreate.
@@ -117,15 +116,33 @@ class PlaygroundActivity : AppCompatActivity() {
 //menu2
 //        val textDeContext = findViewById<TextView>(R.id.txt_poste3)
 //        registerForContextMenu(textDeContext)
-        val txtRes = findViewById<TextView>(R.id.txtResa)
-        val txtAction = findViewById<TextView>(R.id.txtAction)
-        txtRes.setOnClickListener {
-            txtRes.isSelected = true
-            startSupportActionMode(ClassDeCallBck(txtRes, txtAction))
-        }
-    }
 
-    //menu1
+//        val txtRes = findViewById<TextView>(R.id.txtResa)
+//        val txtAction = findViewById<TextView>(R.id.txtAction)
+//        txtRes.setOnClickListener {
+//            txtRes.isSelected = true
+//            startSupportActionMode(ClassDeCallBck(txtRes, txtAction))
+//        }
+        //popup_memu
+        val img = findViewById<ImageButton>(R.id.btnPlus)
+        val txtImg = findViewById<TextView>(R.id.txtPopup)
+        img.setOnClickListener {
+            val popup = PopupMenu(this, img)
+            popup.menuInflater.inflate(R.menu.s02_menu_popup, popup.menu)
+            popup.setOnMenuItemClickListener {item ->
+                when (item.itemId) {
+                    R.id.popup_message -> txtImg.text = "Envoyer un message"
+                    R.id.popup_ticket -> txtImg.text = "Imprimer le ticket"
+                }
+
+
+
+                popup.show()
+                true
+            }
+        }
+
+        //menu1
 //    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
 //        menuInflater.inflate(R.menu.s02_menu_principal, menu)
 //        return true
@@ -140,7 +157,7 @@ class PlaygroundActivity : AppCompatActivity() {
 //        }
 //        return true
 //    }
-    //menu2
+        //menu2
 //    override fun onCreateContextMenu(
 //        menu: ContextMenu?,
 //        v: View?,
@@ -158,32 +175,36 @@ class PlaygroundActivity : AppCompatActivity() {
 //        }
 //        return true
 //    }
-}
 
-class ClassDeCallBck(val txtResa: TextView, val txtAction: TextView) : ActionMode.Callback {
-    override fun onCreateActionMode(
-        mode: ActionMode?, menu: Menu?
-    ): Boolean {
-        mode?.menuInflater?.inflate(R.menu.s02_menu_action, menu)
-        return true
-    }
-
-    override fun onPrepareActionMode(
-        mode: ActionMode?, menu: Menu?
-    ): Boolean {
-        return false
-    }
-
-    override fun onActionItemClicked(
-        mode: ActionMode?, item: MenuItem?
-    ): Boolean {
-        txtAction.text = "Selected: ${item?.title}"
-        mode?.finish()
-        return false
-    }
-
-
-    override fun onDestroyActionMode(mode: ActionMode?) {
-        return
     }
 }
+//menu3
+
+//class ClassDeCallBck(val txtResa: TextView, val txtAction: TextView) : ActionMode.Callback {
+//    override fun onCreateActionMode(
+//        mode: ActionMode?, menu: Menu?
+//    ): Boolean {
+//        mode?.menuInflater?.inflate(R.menu.s02_menu_action, menu)
+//        return true
+//    }
+//
+//    override fun onPrepareActionMode(
+//        mode: ActionMode?, menu: Menu?
+//    ): Boolean {
+//        return false
+//    }
+//
+//    override fun onActionItemClicked(
+//        mode: ActionMode?, item: MenuItem?
+//    ): Boolean {
+//        txtAction.text = "Selected: ${item?.title}"
+//        mode?.finish()
+//        return false
+//    }
+//
+//
+//    override fun onDestroyActionMode(mode: ActionMode?) {
+//        txtRes.isSelected = true
+//        return
+//    }
+//}
