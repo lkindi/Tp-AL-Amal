@@ -5,6 +5,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.appcompat.view.ActionMode
 
 // MODE COURS (Playground) : écran VIDE pour tester en direct les exemples montrés en cours.
 // Écrivez le layout dans res/layout/activity_playground.xml et le code Kotlin ci-dessous, dans onCreate.
@@ -113,22 +114,76 @@ class PlaygroundActivity : AppCompatActivity() {
 //        btnvider.setOnClickListener {
 //            adapter01.clear()
 //        }
-
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
-        menuInflater.inflate(R.menu.s02_menu_principal, menu)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        val t = findViewById<TextView>(R.id.txtMenu)
-        when (item.itemId) {
-            R.id.menu_trifs -> t.text = "Voila les trifs"
-            R.id.menu_aide -> t.text = "Appeler 070809019"
-            R.id.menu_apropos -> t.text = "Nous sommes CyberCafe"
+//menu2
+//        val textDeContext = findViewById<TextView>(R.id.txt_poste3)
+//        registerForContextMenu(textDeContext)
+        val txtRes = findViewById<TextView>(R.id.txtResa)
+        val txtAction = findViewById<TextView>(R.id.txtAction)
+        txtRes.setOnClickListener {
+            txtRes.isSelected = true
+            startSupportActionMode(ClassDeCallBck(txtRes, txtAction))
         }
+    }
+
+    //menu1
+//    override fun onCreateOptionsMenu(menu: Menu?): Boolean {
+//        menuInflater.inflate(R.menu.s02_menu_principal, menu)
+//        return true
+//    }
+//
+//    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+//        val t = findViewById<TextView>(R.id.txtMenu)
+//        when (item.itemId) {
+//            R.id.menu_trifs -> t.text = "Voila les trifs"
+//            R.id.menu_aide -> t.text = "Appeler 070809019"
+//            R.id.menu_apropos -> t.text = "Nous sommes CyberCafe"
+//        }
+//        return true
+//    }
+    //menu2
+//    override fun onCreateContextMenu(
+//        menu: ContextMenu?,
+//        v: View?,
+//        menuInfo: ContextMenu.ContextMenuInfo?
+//    ) {
+//        menuInflater.inflate(R.menu.s02_menu_poste, menu)
+//    }
+//
+//    override fun onContextItemSelected(item: MenuItem): Boolean {
+//        val textAffichage = findViewById<TextView>(R.id.txtContexte)
+//        when (item.itemId) {
+//            R.id.poste_prolonger -> textAffichage.text = "vous aver prolonger avec succes"
+//            R.id.poste_liberer -> textAffichage.text = "vous aver liberer avec succes"
+//
+//        }
+//        return true
+//    }
+}
+
+class ClassDeCallBck(val txtResa: TextView, val txtAction: TextView) : ActionMode.Callback {
+    override fun onCreateActionMode(
+        mode: ActionMode?, menu: Menu?
+    ): Boolean {
+        mode?.menuInflater?.inflate(R.menu.s02_menu_action, menu)
         return true
     }
 
+    override fun onPrepareActionMode(
+        mode: ActionMode?, menu: Menu?
+    ): Boolean {
+        return false
+    }
+
+    override fun onActionItemClicked(
+        mode: ActionMode?, item: MenuItem?
+    ): Boolean {
+        txtAction.text = "Selected: ${item?.title}"
+        mode?.finish()
+        return false
+    }
+
+
+    override fun onDestroyActionMode(mode: ActionMode?) {
+        return
+    }
 }
