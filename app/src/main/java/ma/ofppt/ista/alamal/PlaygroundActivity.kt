@@ -23,14 +23,14 @@ class PlaygroundActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_playground)
 
-        val edtNomConnu = findViewById<EditText>(R.id.edtNomConnu)
-        val edtTelConnu = findViewById<EditText>(R.id.edtTelConnu)
-        val txtInfo = findViewById<TextView>(R.id.txtInfo)
-        txtInfo.text = "Edt du nom : ${edtNomConnu.isFocusable}"+"\nTxt dinfo : ${txtInfo.isFocusable}\n"
+        val currentFoc = currentFocus
+        val txtQuel = findViewById<TextView>(R.id.txtQuel)
+      if (currentFoc is EditText){
+          txtQuel.text = "Element De Focus : ${currentFoc.hint}"
+      }else{
+          txtQuel.text = "Element De Focus : ---"
+      }
 
-
-
-        edtTelConnu.requestFocus()
 
     }
 
